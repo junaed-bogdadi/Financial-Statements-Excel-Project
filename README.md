@@ -1,10 +1,43 @@
-# Financial Statements Preparation & Analysis in Excel
+<div align="center">
 
-**Journal Entries · Trial Balance · Profit & Loss · Balance Sheet · Financial Reconciliation**
+# Financial Statements Preparation & Analysis
 
-An Excel-based financial accounting and reporting project that converts illustrative double-entry transactions into linked annual financial statements and evaluates profitability, liquidity and financial position across 2018–2020.
+### Microsoft Excel | Financial Accounting & Reporting
 
-[View Excel Workbook](./Financial_Statements_Project_Solved.xlsx) | [Financial Results](#financial-results) | [Validation & Limitations](#validation--limitations) | [Solutions & Troubleshooting](#solutions--troubleshooting)
+**Journal Entries · Trial Balance · Profit & Loss · Balance Sheet**
+
+[View Excel Workbook](./Financial_Statements_Project_Solved.xlsx) · [Financial Results](#financial-results) · [Solutions & Troubleshooting](#solutions--troubleshooting)
+
+</div>
+
+---
+
+## Executive Summary
+
+A transaction-driven financial reporting model that transforms 495 illustrative double-entry journal records into reconciled annual financial statements for 2018–2020.
+
+The project demonstrates account mapping, formula-based financial statement preparation, reconciliation controls and financial performance analysis.
+
+| 2020 Revenue | 2020 Net Profit | 2020 Total Assets | Reconciliation Difference |
+|---:|---:|---:|---:|
+| **$5.83M** | **$1.12M** | **$5.83M** | **$0.00** |
+
+![Financial performance overview](./01-financial-performance-overview.png)
+
+*Figure 1. Management overview of sales, profit, margins and reconciliation.*
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Financial Results](#financial-results)
+- [Key Business Insights](#key-business-insights)
+- [Accounting Workflow](#accounting-workflow)
+- [Excel Methodology](#excel-methodology)
+- [Workbook Structure](#workbook-structure)
+- [Validation & Limitations](#validation--limitations)
+- [Solutions & Troubleshooting](#solutions--troubleshooting)
+- [How to Use](#how-to-use)
+- [Skills Demonstrated](#skills-demonstrated)
 
 ---
 
@@ -22,20 +55,6 @@ The objective is to demonstrate how source journal transactions flow into financ
 | Workbook sheets | 7 |
 | Tools | Microsoft Excel, SUMIFS, VLOOKUP, IF, IFERROR, COUNTIF, YEAR, conditional formatting and charts |
 
-## Financial Performance Overview
-
-![Financial performance overview](./01-financial-performance-overview.png)
-
-*Figure 1. Annual sales, operating profit, net profit, margins and reconciliation indicators.*
-
-| 2020 highlights | Result |
-|---|---:|
-| Sales | $5,827,200 |
-| Net profit | $1,122,268 |
-| Net profit margin | 19.26% |
-| Total assets | $5,833,400 |
-| Balance sheet difference | $0 |
-
 ## Financial Results
 
 ### Profit and Loss Statement
@@ -52,6 +71,9 @@ All monetary values are in USD.
 | Cost of sales | 1,661,184 | 2,142,348 | 2,657,203 |
 | **Gross profit** | **2,294,016** | **2,748,852** | **3,169,997** |
 | Gross margin | 58.00% | 56.20% | 54.40% |
+| Administration | 479,160 | 560,760 | 642,360 |
+| Marketing | 236,460 | 314,460 | 392,460 |
+| Sales and distribution | 312,420 | 361,620 | 410,820 |
 | Operating expenses | 1,028,040 | 1,236,840 | 1,445,640 |
 | Operating EBITDA | 1,265,976 | 1,512,012 | 1,724,357 |
 | Depreciation | 150,000 | 175,200 | 200,400 |
@@ -81,6 +103,8 @@ All monetary values are in USD.
 | Net property and equipment | 750,000 | 749,800 | 769,400 |
 | Net intangible assets | 91,200 | 62,400 | 33,600 |
 | **Total assets** | **3,370,197** | **4,506,084** | **5,833,400** |
+| Accounts payable | 174,424 | 396,730 | 669,442 |
+| Income tax payable | 47,591 | 105,813 | 173,149 |
 | Current liabilities | 222,015 | 502,543 | 842,591 |
 | Long-term loan | 555,000 | 440,000 | 305,000 |
 | Total liabilities | 777,015 | 942,543 | 1,147,591 |
@@ -130,112 +154,3 @@ The following supplementary ratios are calculated from workbook balances for thi
 *Figure 4. Annual signed net postings by account code, rather than cumulative closing balances.*
 
 The Trial Balance reports debit movements as positive and credit movements as negative; the Journal stores a single positive amount per entry.
-
-Only journal rows marked OK are included in the annual aggregation.
-
-| Independent journal check | 2018 | 2019 | 2020 |
-|---|---:|---:|---:|
-| Journal entries | 167 | 164 | 164 |
-| Total debit postings (USD) | 17,036,888 | 17,100,879 | 20,576,866 |
-| Total credit postings (USD) | 17,036,888 | 17,100,879 | 20,576,866 |
-| Debit less credit | 0 | 0 | 0 |
-
-Each journal row represents one debit and one credit of the same amount. Posting totals measure transaction volume, not sales or profit.
-
-### From Journal to Balance Sheet
-
-![Journal entry tracing and balance sheet reconciliation](./05-journal-to-balance-sheet.png)
-
-*Figure 5. Transaction-level trace and reconciliation of year-end balances.*
-
-Example: JE-0006, dated 28 January 2018.
-
-| Posting | Account code | Account | USD |
-|---|---|---|---:|
-| Debit | 1100 | Accounts receivable | 196,143 |
-| Credit | 4010 | Sales | 196,143 |
-
-Territory: USA → United States → North America.
-
-The debit increases accounts receivable, and the credit increases revenue. The P&L reverses the signed revenue balance for presentation. The balance sheet accumulates balance-sheet account movements through each year-end.
-
-## Excel Methodology
-
-| Calculation | Logic |
-|---|---|
-| Account and region mapping | Exact-match VLOOKUP with IFERROR |
-| Reporting year | YEAR of posting date |
-| Input status | IF, OR and COUNTIF checks |
-| Annual account movement | SUMIFS of valid debit amounts minus valid credit amounts |
-| Gross profit | Sales − Cost of sales |
-| Operating EBITDA | Gross profit − Operating expenses |
-| EBIT | Operating EBITDA − Depreciation − Amortization |
-| Net profit | EBIT + Dividend income + Interest income − Interest expense − Income tax expense |
-| Retained earnings | Cumulative net profit; no owner distributions in the sample |
-| Balance sheet reconciliation | Total assets − (Total liabilities + Equity), rounded to cents |
-
-The Trial Balance columns represent annual net movements. The Profit and Loss statement uses each year's activity, whereas the Balance Sheet accumulates movements from 2018 through the reporting year.
-
-## Workbook Structure
-
-| Worksheet | Purpose |
-|---|---|
-| Overview | Financial highlights, trend chart and control indicators |
-| Profit and Loss | Annual profitability and margin calculations |
-| Balance Sheet | Cumulative financial position and reconciliation |
-| Trial Balance | Signed annual account-level postings |
-| Journal | Source entries, calculated mappings and input status |
-| Reference | Chart of accounts and territory mapping |
-| Project Solution | Worked transaction trace and reconciliation guidance |
-
-## Validation & Limitations
-
-### Validation Results
-
-- 495 populated journal entries with 495 unique IDs.
-- All populated rows have OK status; no rows are marked Review.
-- Independent aggregation of the journal matches all 22 account balances for all three years.
-- Independently recomputed annual net profit matches the P&L.
-- Balance sheet assets equal liabilities plus equity in each reporting year.
-
-### Important Limitations
-
-- This is an illustrative learning project using sample USD transactions, not audited company accounts or a claim of IFRS/GAAP compliance.
-- Zero trial balance and balance sheet differences establish arithmetic consistency, not completeness, correct classification or the existence of underlying transactions.
-- Rows marked Review are excluded from statements; always inspect the review count alongside reconciliation results.
-- The workbook uses fixed journal rows 6–650 and reporting years 2018–2020. Additional rows or years require extending the workbook formulas and controls.
-- A single debit and credit per row is a simplified model; compound entries and more detailed accounting requirements need an expanded design.
-- Income tax is illustrative; no standalone cash flow statement is included. Changes in cash balances are not a substitute for cash flow reporting.
-- The supplementary ratio analysis is documented in this README, not added to the workbook.
-
-## Solutions & Troubleshooting
-
-| Issue or Reporting Risk | Recommended Solution |
-|---|---|
-| Annual postings mistaken for closing balances | Use annual movement for the P&L; accumulate balance-sheet accounts through the reporting year. |
-| Negative revenue in the signed Trial Balance | Reverse the net credit sign when presenting revenue in the P&L. |
-| Invalid or duplicate journal entries omitted | Inspect the Review status, correct the source entry in a separate working copy, and recalculate. |
-| Zero reconciliation mistaken for complete accuracy | Review account classification and source completeness separately; a zero balance is an arithmetic control only. |
-| Growth interpreted without profitability context | Compare sales growth with gross margin, net margin and cost-of-sales ratios. |
-| Cash balance mistaken for cash flow | Distinguish year-end cash balances from a formal cash flow statement. |
-| Journal rows beyond the supported range | Extend aggregation and validation ranges before using rows beyond 650; the original workbook remains unchanged. |
-
-### Control Formulas
-
-**Journal Review Count**
-
-`=COUNTIF(Journal!$M$6:$M$650,"Review")`
-
-**Trial Balance Check (2018)**
-
-`=SUM(E6:E27)`
-
-**Balance Sheet Reconciliation (2018)**
-
-`=ROUND(C13-C26,2)`
-
-Expected results for the supplied sample: zero for all three controls.
-
-The review count covers the entire supported journal range, while the other two examples refer to 2018. Repeat the reconciliation checks for 2019 and 2020 using the corresponding columns.
-
-If a control fails, first inspect the Journal status and Reference mappings, then trace the relevant account
